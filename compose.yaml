@@ -1,0 +1,17 @@
+services:
+  producer:
+    build: .
+    ports:
+      - "127.0.0.1:7862:7862"
+    environment:
+      MUSIC_DEPLOY_MODE: "1"
+      MUSIC_CACHE_ROOT: /data/cache
+      MUSIC_ACE_HOST: "${MUSIC_ACE_HOST:-}"
+      MUSIC_ACE_PORT: "${MUSIC_ACE_PORT:-8001}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - producer_cache:/data/cache
+    restart: unless-stopped
+volumes:
+  producer_cache:

@@ -1,0 +1,8 @@
+[client]
+toolbarMode = "auto"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 50
