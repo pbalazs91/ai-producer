@@ -506,7 +506,6 @@ with p1:
     if yue_selected:
         with arrangement_tab:
             st.info("YuE2 plans its own composition. Use Vocal engine to supply an optional ABC score and generate music.")
-            stage_navigation("producer_stage",PRODUCER_STAGES,1)
         with engine_tab:
             render_yue2_controls(audio,lyrics,instrumental,auto_lyrics)
         with export_tab:
@@ -1535,7 +1534,7 @@ with p1:
             with pane: st.info("Open Source & lyrics and upload a recording.")
 
     result=st.session_state.get("producer_result")
-    arrangement_ready=bool(source_ready and result and bool(result.get("direct"))==direct and result.get("source")== (hashlib.sha256(audio.getvalue()).hexdigest()[:16] if audio else "text-only") and result.get("lyrics")==lyrics and result.get("language")==lang and result.get("lyric_version")==LYRIC_PIPELINE_VERSION)
+    arrangement_ready=bool(yue_selected and source_ready) or bool(source_ready and result and bool(result.get("direct"))==direct and result.get("source")== (hashlib.sha256(audio.getvalue()).hexdigest()[:16] if audio else "text-only") and result.get("lyrics")==lyrics and result.get("language")==lang and result.get("lyric_version")==LYRIC_PIPELINE_VERSION)
     for index,pane in enumerate((arrangement_tab,engine_tab,export_tab),1):
         with pane:
             stage_navigation("producer_stage",PRODUCER_STAGES,index,next_disabled=not arrangement_ready,show_next=index!=1 or arrangement_ready)
